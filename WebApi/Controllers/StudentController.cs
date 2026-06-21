@@ -9,6 +9,7 @@ namespace WebApi.Controllers;
 
 [Route("api/students")]
 [ApiController]
+[Authorize(Roles = "Admin")]
 public class StudentController : BaseController
 {
     private readonly IStudentService _studentService;
@@ -18,7 +19,6 @@ public class StudentController : BaseController
         _studentService = studentService;
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -26,7 +26,6 @@ public class StudentController : BaseController
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -35,7 +34,6 @@ public class StudentController : BaseController
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateStudentDto dto)
     {
@@ -44,7 +42,6 @@ public class StudentController : BaseController
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin,Student")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] UpdateStudentDto dto)
     {
@@ -53,7 +50,6 @@ public class StudentController : BaseController
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

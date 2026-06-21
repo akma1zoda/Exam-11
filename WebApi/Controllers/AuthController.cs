@@ -1,5 +1,5 @@
 ﻿using System.Security.Claims;
-using Application.DTOs.PasswordsDto;
+using Application.DTOs.AuthDto;
 using Application.Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

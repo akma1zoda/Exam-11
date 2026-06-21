@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApi.Controllers;
 
-[Route("api/courses/{courseId:int}/lessons")]
+[Route("api/Lessons")]
 [ApiController]
 public class LessonController : BaseController
 {

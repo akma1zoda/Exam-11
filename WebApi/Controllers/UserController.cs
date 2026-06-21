@@ -6,6 +6,7 @@ using WebApi.Controllers;
 
 [Route("api/users")]
 [ApiController]
+[Authorize(Roles = "Admin")]
 public class UserController : BaseController
 {
     private readonly IUserService _userService;
@@ -15,35 +16,31 @@ public class UserController : BaseController
         _userService = userService;
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet]
-    public async Task<IActionResult> GetAll() 
+    public async Task<IActionResult> GetAll()
     {
         var result = await _userService.GetAllAsync();
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetById(int id) 
+    public async Task<IActionResult> GetById(int id)
     {
         var result = await _userService.GetByIdAsync(id);
         if (!result.IsSuccess) return HandleError(result);
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
-    public async Task<IActionResult> Update(int id, [FromBody] UpdateUserDto dto) 
+    public async Task<IActionResult> Update(int id, [FromBody] UpdateUserDto dto)
     {
         var result = await _userService.UpdateAsync(id, dto);
         if (!result.IsSuccess) return HandleError(result);
         return Ok(result);
     }
 
-    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id) 
+    public async Task<IActionResult> Delete(int id)
     {
         var result = await _userService.DeleteAsync(id);
         if (!result.IsSuccess) return HandleError(result);

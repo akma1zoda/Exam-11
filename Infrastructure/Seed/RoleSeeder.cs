@@ -21,16 +21,15 @@ public static class Seeder
         {
             var admin = new User
             {
-                FullName = "Administrator",
+                FullName = "Admin",
                 Email = adminEmail,
                 PasswordHash = "Admin@123!",
                 Role = "Admin",
-                PhoneNumber = "+992935375060",
+                PhoneNumber = "+992023523838",
                 IsActive = true
             };
 
             await userRepository.AddAsync(admin);
-            Console.WriteLine("Admin created: admin@gmail.com / Admin@123!");
         }
 
         await context.SaveChangesAsync();
